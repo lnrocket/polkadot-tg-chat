@@ -3,3 +3,4 @@ dist
 .env
 bot/state
 *.log
+app/dist.car
