@@ -1,18 +1,22 @@
-# Polkadot Chat → Telegram
+# WUD chat · only real ones
+
+**Try it (test network):** [polkadot-tg-chat.paseo.li](https://polkadot-tg-chat.paseo.li)
 
 **An open, Telegram-style group chat that lives on Polkadot.** Anyone can read it. To post, you sign in with the **Polkadot app**. Every message is also forwarded to a Telegram group, with a short line that invites Telegram readers to get the Polkadot app and join.
 
 <p align="center">
-  <img src="docs/preview-light.png" width="300" alt="Chat in light mode" />
-  <img src="docs/preview-dark.png" width="300" alt="Chat in dark mode" />
+  <img src="docs/preview-guest.png" width="260" alt="Guest view: read freely, sign in to post" />
+  <img src="docs/preview-dark.png" width="260" alt="Signed in, dark mode" />
+  <img src="docs/preview-light.png" width="260" alt="Signed in, light mode" />
 </p>
 
 ## Why
 
 * **A growth loop for the Polkadot app.** Telegram is where crypto communities already are. Every message posted from Polkadot shows up there as
-  > **Alice** `5f3a…9c1e`<br>gm from Polkadot!<br>_Sent via the Polkadot app · Join the chat_
+  > **Alice** `5f3a…9c1e`<br>gm from Polkadot!<br>_Sent via the Polkadot app · Join WUD chat · only real ones_
 
   so each conversation is also an invitation to download the app and take part.
+* **Only real ones.** Every name carries a ✓ and the signer key it was posted with.
 * **Real accounts, less spam.** Posting needs a Polkadot app account plus an allowance the user approves on their phone. No bots with throwaway emails.
 * **No servers to trust for storage.** Messages travel over Polkadot's Statement Store and history lives on the Bulletin chain, not in our database.
 * **No gas fees for users.** Statement Store and Bulletin use allowances, not token payments.
@@ -28,7 +32,7 @@
  Statement Store (People chain) ── live messages, ≤512 B each, expire after 1 h
           │  subscribe
           ▼
- bridge (bot/, Node) ──► Telegram group  "Alice: gm … Sent via the Polkadot app · Join the chat"
+ bridge (bot/, Node) ──► Telegram group  "Alice: gm … Sent via the Polkadot app · Join WUD chat"
           │
           └─► Bulletin chain ── history pages; newest page announced by a signed "head" statement
 ```
@@ -73,7 +77,7 @@ npm run dev              # http://localhost:5173 – demo mode in a normal brows
 2. Run `npm run dev` and open `http://localhost:5173` **inside Polkadot Desktop** (it serves localhost Products). The chat switches to the Statement Store automatically.
 3. Bridge: copy `bot/.env.example` to `bot/.env`, fill `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, then `npm run bot`. Scan the QR with the Polkadot app and approve the allowances. Use `npm run bot:dry` to print Telegram posts instead of sending them.
 4. The bridge prints its signer key. Put it in `app/.env` as `VITE_ARCHIVER_KEY` so the chat trusts its history pages.
-5. Deploy: install playground-cli and run `pg deploy` in `app/` to upload to Bulletin and register a `.dot` name. Then set `CHAT_URL=https://<name>.dot.li` in `bot/.env`.
+5. Deploy: install playground-cli, `pg login`, then in `app/`: `pg deploy --signer dev --domain polkadot-tg-chat --buildDir dist --playground -y` (test network). Then set `CHAT_URL=https://polkadot-tg-chat.paseo.li` in `bot/.env`.
 
 ## Spam limits
 

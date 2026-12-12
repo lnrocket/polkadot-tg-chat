@@ -3,16 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Polkadot Chat</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23e6007a%22/%3E%3C/svg%3E" />
+    <title>WUD chat · only real ones</title>
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23c6ff00%22/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <div id="app" class="app">
       <header class="topbar">
-        <div class="avatar" aria-hidden="true">P</div>
+        <div class="avatar" aria-hidden="true">W</div>
         <div class="title">
-          <div id="title" class="name">Polkadot Chat</div>
+          <div class="name"><span id="title">WUD chat</span><span class="tag">only real ones</span></div>
           <div id="subtitle" class="sub">connecting…</div>
         </div>
         <a id="tg-link" class="tg-link" target="_blank" rel="noopener">Telegram ↗</a>
@@ -24,10 +25,11 @@
       <div id="banner" class="banner" hidden></div>
       <footer class="composer">
         <div id="signed-out" class="signed-out">
-          <button id="signin" class="signin">Sign in with the Polkadot app to chat</button>
+          <button id="signin" class="signin">Prove you're real · Sign in with the Polkadot app</button>
+          <div class="hint">Reading is open to everyone. Posting is for verified Polkadot app accounts only.</div>
         </div>
         <form id="form" class="form" hidden>
-          <textarea id="input" rows="1" maxlength="400" placeholder="Message" autocomplete="off"></textarea>
+          <textarea id="input" rows="1" maxlength="400" placeholder="Say it like you mean it" autocomplete="off"></textarea>
           <span id="counter" class="counter"></span>
           <button id="send" type="submit" aria-label="Send">
             <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>

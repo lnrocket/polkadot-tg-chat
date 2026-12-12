@@ -226,6 +226,6 @@ export function formatForTelegram(m: ArchivedMessage, promo: PromoConfig): strin
     `<b>${who}</b>`,
     escapeHtml(m.x),
     "",
-    `<i>Sent via the <a href="${escapeHtml(promo.appUrl)}">Polkadot app</a></i> · <a href="${escapeHtml(promo.chatUrl)}">Join the chat</a>`,
+    `<i>Sent via the <a href="${escapeHtml(promo.appUrl)}">Polkadot app</a></i> · <a href="${escapeHtml(promo.chatUrl)}">Join WUD chat · only real ones</a>`,
   ].join("\n");
 }

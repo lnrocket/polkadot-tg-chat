@@ -49,8 +49,8 @@ export class DemoBackend implements ChatBackend {
     } catch { /* ignore */ }
     const now = Date.now();
     return [
-      { v: 1, t: "msg", id: "seed000001", n: "Polkadot Chat", x: "Welcome! Anyone can read this chat. Sign in with the Polkadot app to post.", ts: now - 120_000, s: "0xbridge00000000" },
-      { v: 1, t: "msg", id: "seed000002", n: "Polkadot Chat", x: "Every message is also posted to our Telegram group.", ts: now - 60_000, s: "0xbridge00000000" },
+      { v: 1, t: "msg", id: "seed000001", n: "WUD", x: "Welcome to WUD chat. Anyone can read. Only real ones post: sign in with the Polkadot app.", ts: now - 120_000, s: "0xbridge00000000" },
+      { v: 1, t: "msg", id: "seed000002", n: "WUD", x: "Everything said here is mirrored to our Telegram group.", ts: now - 60_000, s: "0xbridge00000000" },
     ];
   }
 }

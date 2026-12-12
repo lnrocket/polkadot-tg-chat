@@ -4,7 +4,7 @@
  * 1. Pairs with the Polkadot app (QR in the terminal) using the Product SDK terminal adapter.
  * 2. Subscribes to the chat's Statement Store topic on the People chain.
  * 3. Validates and rate-limits each message, then forwards it to a Telegram group
- *    with a promo line ("Sent via the Polkadot app · Join the chat").
+ *    with a promo line ("Sent via the Polkadot app · Join WUD chat · only real ones").
  * 4. Archives accepted messages in pages on the Bulletin chain and announces the newest
  *    page with a "head" statement so the web chat can show history.
  */
@@ -80,10 +80,10 @@ console.log(`Bridge ${config.appId} on ${config.network}${DRY_RUN ? " (dry run: 
 const adapter = await createTerminalAdapter({
   appId: config.appId,
   network: config.network,
-  hostMetadata: { name: "Polkadot Chat → Telegram bridge" },
+  hostMetadata: { name: "WUD chat → Telegram bridge" },
 });
 const session = await adapter.login({
-  reason: "Run the Polkadot Chat Telegram bridge",
+  reason: "Run the WUD chat Telegram bridge",
   async onPairing(link) {
     console.log("\nScan with the Polkadot app to pair this bridge:\n");
     console.log(await renderQrCode(link));

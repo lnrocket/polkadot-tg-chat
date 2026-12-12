@@ -10,9 +10,9 @@ const els = {
   send: $<HTMLButtonElement>("send"),
 };
 
-const title = import.meta.env.VITE_CHAT_TITLE || "Polkadot Chat";
+const title = import.meta.env.VITE_CHAT_TITLE || "WUD chat";
 els.title.textContent = title;
-document.title = title;
+document.title = `${title} · only real ones`;
 const tgUrl = import.meta.env.VITE_TELEGRAM_URL;
 if (tgUrl) els.tg.href = tgUrl; else els.tg.hidden = true;
 
@@ -76,6 +76,11 @@ function render(stickToBottom: boolean) {
       key.className = "key";
       key.textContent = shortKey(m.s);
       key.title = `Signed by ${m.s}`;
+      const check = document.createElement("span");
+      check.className = "real";
+      check.textContent = "✓";
+      check.title = "Real one: signed with a Polkadot app account";
+      name.prepend(check);
       name.append(key);
       bubble.append(name);
     }
@@ -150,7 +155,7 @@ els.signin.addEventListener("click", async () => {
     showBanner(e instanceof Error ? e.message : String(e));
   } finally {
     els.signin.disabled = false;
-    els.signin.textContent = "Sign in with the Polkadot app to chat";
+    els.signin.textContent = "Prove you're real · Sign in with the Polkadot app";
   }
 });
 
