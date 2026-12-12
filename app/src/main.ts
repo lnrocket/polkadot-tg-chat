@@ -15,6 +15,12 @@ els.title.textContent = title;
 document.title = `${title} · only real ones`;
 const tgUrl = import.meta.env.VITE_TELEGRAM_URL;
 if (tgUrl) els.tg.href = tgUrl; else els.tg.hidden = true;
+const appLink = $<HTMLAnchorElement>("app-link");
+appLink.href = import.meta.env.VITE_POLKADOT_APP_URL || "https://polkadot.com/";
+const guide = $<HTMLDetailsElement>("guide");
+// Open the guide for first-time visitors; remember when they've closed it.
+guide.open = localStorage.getItem("guide-closed") !== "1";
+guide.addEventListener("toggle", () => localStorage.setItem("guide-closed", guide.open ? "0" : "1"));
 
 const seen = new Map<string, ArchivedMessage>();
 const mine = new Set<string>();
@@ -152,6 +158,7 @@ els.signin.addEventListener("click", async () => {
     els.input.placeholder = `Message as ${identity.name || shortKey(identity.address)}`;
     els.input.focus();
   } catch (e) {
+    guide.open = true;
     showBanner(e instanceof Error ? e.message : String(e));
   } finally {
     els.signin.disabled = false;

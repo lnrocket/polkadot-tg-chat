@@ -148,4 +148,24 @@ body {
   background: var(--lime); color: #0b0b0c; cursor: pointer; display: grid; place-items: center;
 }
 .form button:disabled { opacity: 0.4; }
+.guide {
+  border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; margin-bottom: 10px;
+  background: var(--bg); font-size: 13.5px;
+}
+.guide summary {
+  cursor: pointer; font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--lime);
+  list-style: none;
+}
+@media (prefers-color-scheme: light) { .guide summary { color: var(--pink); } }
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::after { content: " +"; }
+.guide[open] summary::after { content: " –"; }
+.guide ol { margin: 10px 0 4px; padding-left: 0; list-style: none; counter-reset: step; display: grid; gap: 8px; }
+.guide li { counter-increment: step; display: grid; grid-template-columns: 24px 1fr; gap: 8px; align-items: start; }
+.guide li::before {
+  content: counter(step); display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px;
+  background: var(--lime); color: #0b0b0c; font-weight: 900; font-size: 12px;
+}
+.guide a { color: var(--pink); font-weight: 700; }
+.guide-note { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
 [hidden] { display: none !important; }
