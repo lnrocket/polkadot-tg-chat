@@ -27,11 +27,18 @@ export class StatementStoreBackend implements ChatBackend {
 
   async start(handlers: BackendHandlers): Promise<void> {
     this.handlers = handlers;
-    const { StatementStoreClient } = await import("@parity/product-sdk-statement-store");
-    this.client = new StatementStoreClient({ appName: APP_TOPIC, defaultTtlSeconds: MESSAGE_TTL_SECONDS });
     handlers.onStatus("connecting to Statement Store…");
-    await this.client.connect({ mode: "host" });
-    this.client.subscribe<unknown>((st) => {
+    this.client = await this.connectClient();
+    handlers.onStatus("live");
+    this.startAutoRefresh();
+  }
+
+  /** A fresh client + subscription. The host replays everything it still holds, so nothing is missed. */
+  private async connectClient() {
+    const { StatementStoreClient } = await import("@parity/product-sdk-statement-store");
+    const client = new StatementStoreClient({ appName: APP_TOPIC, defaultTtlSeconds: MESSAGE_TTL_SECONDS });
+    await client.connect({ mode: "host" });
+    client.subscribe<unknown>((st) => {
       const signer = (st.signerHex ?? "").toLowerCase();
       const head = parseHead(st.data);
       if (head) {
@@ -39,9 +46,36 @@ export class StatementStoreBackend implements ChatBackend {
         return;
       }
       const msg = parseChatMessage(st.data);
-      if (msg && signer) handlers.onMessage({ ...msg, s: signer });
+      // The UI de-duplicates by message id, so replays are harmless.
+      if (msg && signer) this.handlers.onMessage({ ...msg, s: signer });
     }, { topic2: ROOM });
-    handlers.onStatus("live");
+    return client;
+  }
+
+  private refreshing = false;
+  /** Re-subscribe so a dropped or stale subscription can't leave the page silent. */
+  async refresh() {
+    if (this.refreshing) return;
+    this.refreshing = true;
+    try {
+      const fresh = await this.connectClient();
+      const old = this.client;
+      this.client = fresh;
+      old?.destroy();
+      this.handlers.onStatus("live");
+    } catch (e) {
+      this.handlers.onStatus("reconnecting…");
+      console.warn("Statement Store refresh failed", e);
+    } finally {
+      this.refreshing = false;
+    }
+  }
+
+  private startAutoRefresh() {
+    const REFRESH_MS = 20_000;
+    setInterval(() => { if (document.visibilityState === "visible") void this.refresh(); }, REFRESH_MS);
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") void this.refresh(); });
+    window.addEventListener("online", () => void this.refresh());
   }
 
   private onHead(head: HistoryHead) {

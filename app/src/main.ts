@@ -8,6 +8,7 @@ const els = {
   banner: $("banner"), signedOut: $("signed-out"), signin: $<HTMLButtonElement>("signin"),
   form: $<HTMLFormElement>("form"), input: $<HTMLTextAreaElement>("input"), counter: $("counter"),
   send: $<HTMLButtonElement>("send"),
+  pill: $<HTMLButtonElement>("new-pill"),
 };
 
 const title = import.meta.env.VITE_CHAT_TITLE || "WUD chat";
@@ -109,13 +110,29 @@ function render(stickToBottom: boolean) {
 }
 
 let renderQueued = false;
+let unseen = 0;
+let started = false;
+function clearPill() { unseen = 0; els.pill.hidden = true; }
+els.pill.addEventListener("click", () => { els.scroller.scrollTo({ top: els.scroller.scrollHeight, behavior: "smooth" }); clearPill(); });
+els.scroller.addEventListener("scroll", () => { if (nearBottom()) clearPill(); });
 function addMessage(m: ArchivedMessage) {
   if (seen.has(m.id)) return;
   seen.set(m.id, m);
+  const atBottom = nearBottom() || mine.has(m.id);
+  if (!atBottom && started) unseen++;
   if (renderQueued) return;
   renderQueued = true;
-  const stick = nearBottom();
-  requestAnimationFrame(() => { renderQueued = false; render(stick); });
+  const stick = atBottom;
+  requestAnimationFrame(() => {
+    renderQueued = false;
+    render(stick);
+    if (unseen > 0) {
+      const app = els.scroller.parentElement!.getBoundingClientRect();
+      els.pill.style.bottom = `${app.bottom - els.scroller.getBoundingClientRect().bottom + 14}px`;
+      els.pill.textContent = `↓ ${unseen} new message${unseen === 1 ? "" : "s"}`;
+      els.pill.hidden = false;
+    }
+  });
 }
 
 function updateCounter() {
@@ -193,4 +210,5 @@ els.olderBtn.addEventListener("click", async () => {
     showBanner(`Could not connect: ${e instanceof Error ? e.message : String(e)}`);
   }
   render(true);
+  started = true;
 })();
