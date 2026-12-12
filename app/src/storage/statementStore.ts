@@ -101,7 +101,9 @@ export class StatementStoreBackend implements ChatBackend {
     // for this product's account; the user approves on their phone.
     const { accounts } = await this.app.wallet.connect();
     const account = accounts[0];
-    if (!account) throw new Error("The Polkadot app did not share an account.");
+    if (!account) {
+      throw new Error("Sign in to Polkadot first: click the thin bar at the top of the page, choose Sign in, scan the QR with the Polkadot app, then try again.");
+    }
 
     // Posting needs a Statement Store allowance for this product (RFC-0010).
     const { requestResourceAllocation } = await import("@parity/product-sdk-host");
