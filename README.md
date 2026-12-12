@@ -9,6 +9,14 @@
   <img src="docs/preview-dark.png" width="300" alt="Signed in" />
 </p>
 
+## Join the chat (3 steps)
+
+1. **Get the Polkadot app** on your phone. For the test network use Parity's nightly Android build ([releases](https://github.com/paritytech/polkadot-android-community/releases); the `vanilla` APK works without Google Play), not the Play Store app.
+2. **Sign in to Polkadot** in your browser: open [polkadot-tg-chat.paseo.li](https://polkadot-tg-chat.paseo.li), click the **thin bar at the very top** of the page, choose **Sign in** and scan the QR code with the Polkadot app (or go straight to [paseo.li/s/auth](https://paseo.li/s/auth)). No browser extension needed. In Brave, turn off Shields for paseo.li if the bar doesn't open.
+3. **Prove you're real**: click the red button in the chat and allow the permission request. Then post.
+
+New messages show up live; the page also re-syncs every 20 seconds and when you return to the tab.
+
 ## Why
 
 * **A growth loop for the Polkadot app.** Telegram is where crypto communities already are. Every message posted from Polkadot shows up there as
@@ -59,7 +67,7 @@ Sources: [Statement Store intro](https://www.parity.io/blog/how-to-get-started-w
 ## Layout
 
 * `shared/` – wire format, validation, spam guard, Telegram formatting (+ unit tests)
-* `app/` – the chat Product (Vite + TypeScript, no framework). `?demo` or any plain browser uses a local demo backend.
+* `app/` – the chat Product (Vite + TypeScript, no framework), styled after the $WUD universe (Archivo / Inter Tight / Karantina via @fontsource, red-on-black, scanlines). `?demo` or any plain browser uses a local demo backend.
 * `bot/` – Telegram bridge + Bulletin archiver (Node 22, Product SDK terminal adapter)
 
 ## Run it
@@ -72,8 +80,8 @@ npm run dev              # http://localhost:5173 – demo mode in a normal brows
 
 ### Real thing (testnet)
 
-1. Install the Polkadot app on your phone and Polkadot Desktop ([guide](https://docs.polkadot.com/apps/get-started/)), pair them.
-2. Run `npm run dev` and open `http://localhost:5173` **inside Polkadot Desktop** (it serves localhost Products). The chat switches to the Statement Store automatically.
+1. Install the nightly Polkadot app (see above). Optionally install [Polkadot Desktop](https://github.com/paritytech/polkadot-desktop-community/releases) and pair it.
+2. Run `npm run dev` and open `localhost:5173` in Polkadot Desktop's address bar, or just test the deployed version at [polkadot-tg-chat.paseo.li](https://polkadot-tg-chat.paseo.li). Inside a Polkadot host the chat switches to the Statement Store automatically.
 3. Bridge: copy `bot/.env.example` to `bot/.env`, fill `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, then `npm run bot`. Scan the QR with the Polkadot app and approve the allowances. Use `npm run bot:dry` to print Telegram posts instead of sending them.
 4. The bridge prints its signer key. Put it in `app/.env` as `VITE_ARCHIVER_KEY` so the chat trusts its history pages.
 5. Deploy: install playground-cli, `pg login`, then in `app/`: `pg deploy --signer dev --domain polkadot-tg-chat --buildDir dist --playground -y` (test network). Then set `CHAT_URL=https://polkadot-tg-chat.paseo.li` in `bot/.env`.
