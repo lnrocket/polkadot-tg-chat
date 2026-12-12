@@ -1,6 +1,8 @@
 # WUD chat · only real ones
 
-**Try it (test network):** [polkadot-tg-chat.paseo.li](https://polkadot-tg-chat.paseo.li)
+**Try it:** [wud-chat-app.dev-dot.li](https://wud-chat-app.dev-dot.li) (PCF devnet) · [polkadot-tg-chat.paseo.li](https://polkadot-tg-chat.paseo.li) (Paseo testnet)
+
+Each network needs its own Polkadot app build; see [docs/learnings.md](docs/learnings.md). Mainnet (dot.li) is not open for Products yet.
 
 **An open, Telegram-style group chat that lives on Polkadot.** Anyone can read it. To post, you sign in with the **Polkadot app**. Every message is also forwarded to a Telegram group, with a short line that invites Telegram readers to get the Polkadot app and join.
 
@@ -88,7 +90,7 @@ npm run dev              # http://localhost:5173 – demo mode in a normal brows
 
 ## Going to mainnet
 
-See [docs/mainnet-runbook.md](docs/mainnet-runbook.md): a tested owner/deployer setup (owner on a Ledger, small deployer account for uploads, revocable update rights) and how to store keys safely.
+See [docs/mainnet-runbook.md](docs/mainnet-runbook.md) and [docs/learnings.md](docs/learnings.md) (networks, app builds, name rules, CASH vs DOT, multisig): a tested owner/deployer setup (owner on a Ledger, small deployer account for uploads, revocable update rights) and how to store keys safely.
 
 **Devnet (live now):** [wud-chat-app.dev-dot.li](https://wud-chat-app.dev-dot.li)
 
@@ -103,5 +105,6 @@ See [docs/mainnet-runbook.md](docs/mainnet-runbook.md): a tested owner/deployer 
 * Display names are self-chosen; the signer key next to the name is the real identity. Usernames from the People chain could replace this.
 * Statement proofs in host mode are made with the product's allowance account, which is per user but not the user's main account.
 * History older than ~2 weeks drops off by design (no Bulletin renewal).
-* Whether Polkadot Web lets a visitor read a Product without pairing is not documented. If not, the Telegram group is the public read-only mirror.
+* Mainnet: the Play Store Polkadot app can't pair yet, and Bulletin storage authorization on mainnet is undocumented.
+* The Telegram bridge is not yet pointed at the devnet.
 * The app bundle is ~10 MB because the SDK umbrella ships chain metadata; it is lazy-loaded but could be trimmed.
