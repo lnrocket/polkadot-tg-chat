@@ -1,0 +1,18 @@
+{
+  "name": "@chat/bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "dry": "DRY_RUN=1 tsx src/index.ts"
+  },
+  "dependencies": {
+    "@chat/shared": "*",
+    "@parity/product-sdk-statement-store": "0.7.15",
+    "@parity/product-sdk-terminal": "0.17.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.20.0"
+  }
+}

@@ -1,0 +1,99 @@
+:root {
+  --bg: #e6ebee;
+  --bg-pattern: #d5dee3;
+  --panel: #ffffff;
+  --text: #0f1419;
+  --muted: #707579;
+  --bubble: #ffffff;
+  --bubble-own: #e3fee0;
+  --time-own: #4fae4e;
+  --accent: #e6007a; /* Polkadot pink */
+  --accent-2: #3390ec;
+  --shadow: 0 1px 2px rgba(16, 35, 47, 0.15);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1621;
+    --bg-pattern: #121c28;
+    --panel: #17212b;
+    --text: #f5f5f5;
+    --muted: #7f91a4;
+    --bubble: #182533;
+    --bubble-own: #2b5278;
+    --time-own: #7da8d3;
+    --shadow: none;
+  }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font: 15px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+.app { display: flex; flex-direction: column; height: 100dvh; max-width: 760px; margin: 0 auto; }
+
+.topbar {
+  display: flex; align-items: center; gap: 12px; padding: 8px 14px;
+  background: var(--panel); box-shadow: var(--shadow); z-index: 2;
+}
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, #ff2670, var(--accent)); color: #fff; font-weight: 700; font-size: 18px;
+}
+.title { flex: 1; min-width: 0; }
+.name { font-weight: 600; font-size: 16px; }
+.sub { color: var(--muted); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tg-link { color: var(--accent-2); text-decoration: none; font-size: 14px; font-weight: 500; }
+
+.scroller {
+  flex: 1; overflow-y: auto; padding: 8px 10px 12px;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-pattern) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+.older { text-align: center; margin: 6px 0; }
+.older button, .day span {
+  border: 0; border-radius: 14px; padding: 4px 12px; font-size: 13px; font-weight: 500;
+  background: rgba(0, 0, 0, 0.22); color: #fff; cursor: pointer;
+}
+.day { text-align: center; margin: 10px 0 6px; position: sticky; top: 2px; z-index: 1; }
+.messages { display: flex; flex-direction: column; gap: 2px; }
+
+.msg { display: flex; margin-top: 6px; }
+.msg.grouped { margin-top: 1px; }
+.msg.own { justify-content: flex-end; }
+.bubble {
+  max-width: min(82%, 520px); padding: 6px 10px 6px; border-radius: 12px 12px 12px 4px;
+  background: var(--bubble); box-shadow: var(--shadow); word-wrap: break-word; overflow-wrap: anywhere;
+}
+.msg.own .bubble { background: var(--bubble-own); border-radius: 12px 12px 4px 12px; }
+.author { font-weight: 600; font-size: 14px; margin-bottom: 1px; }
+.key { font-weight: 400; font-size: 11px; color: var(--muted); margin-left: 6px; font-family: ui-monospace, monospace; }
+.text { white-space: pre-wrap; }
+.time { float: right; margin: 6px 0 -4px 10px; font-size: 11.5px; color: var(--muted); user-select: none; }
+.msg.own .time { color: var(--time-own); }
+
+.banner { padding: 8px 14px; font-size: 14px; text-align: center; }
+.banner.error { background: #fde8e8; color: #a51d1d; }
+.banner.info { background: #e8f1fd; color: #1d4fa5; }
+
+.composer { background: var(--panel); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); box-shadow: var(--shadow); }
+.signin {
+  width: 100%; border: 0; border-radius: 12px; padding: 12px; font-size: 15px; font-weight: 600;
+  background: var(--accent); color: #fff; cursor: pointer;
+}
+.signin:disabled { opacity: 0.7; cursor: wait; }
+.form { display: flex; align-items: flex-end; gap: 8px; }
+.form textarea {
+  flex: 1; resize: none; border: 0; outline: 0; padding: 10px 12px; border-radius: 18px; font: inherit;
+  background: var(--bg); color: var(--text); max-height: 140px;
+}
+.counter { color: var(--muted); font-size: 12px; align-self: center; }
+.counter.over { color: #d33; }
+.form button {
+  width: 42px; height: 42px; border-radius: 50%; border: 0; background: transparent; color: var(--accent-2); cursor: pointer;
+}
+.form button:disabled { opacity: 0.4; }
+[hidden] { display: none !important; }

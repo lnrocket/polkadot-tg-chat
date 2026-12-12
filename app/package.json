@@ -1,0 +1,19 @@
+{
+  "name": "@chat/app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@chat/shared": "*",
+    "@parity/product-sdk": "0.50.0",
+    "@parity/product-sdk-host": "0.37.2",
+    "@parity/product-sdk-statement-store": "0.7.15"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0"
+  }
+}
