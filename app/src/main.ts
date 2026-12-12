@@ -1,3 +1,6 @@
+import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/inter-tight";
+import "@fontsource/karantina/700.css";
 import { authorHue, buildMessage, LIMITS, shortKey, type ArchivedMessage } from "@chat/shared";
 import { pickBackend, type ChatBackend, type Identity } from "./storage";
 
@@ -77,7 +80,7 @@ function render(stickToBottom: boolean) {
     if (!own && !grouped) {
       const name = document.createElement("div");
       name.className = "author";
-      name.style.color = `hsl(${authorHue(m.s)} 55% 55%)`;
+      name.style.color = `hsl(${8 + (authorHue(m.s) % 46)} 100% ${58 + (authorHue(m.s) % 12)}%)`;
       name.textContent = m.n;
       const key = document.createElement("span");
       key.className = "key";

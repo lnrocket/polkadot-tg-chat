@@ -9,6 +9,9 @@
   },
   "dependencies": {
     "@chat/shared": "*",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/inter-tight": "^5.3.1",
+    "@fontsource/karantina": "^5.3.1",
     "@parity/product-sdk": "0.50.0",
     "@parity/product-sdk-host": "0.37.2",
     "@parity/product-sdk-statement-store": "0.7.15"

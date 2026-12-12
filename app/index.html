@@ -4,20 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>WUD chat · only real ones</title>
-    <meta name="theme-color" content="#0b0b0c" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23c6ff00%22/%3E%3C/svg%3E" />
+    <meta name="theme-color" content="#050303" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%23ff2a14%22/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <div id="app" class="app">
       <header class="topbar">
-        <div class="avatar" aria-hidden="true">W</div>
+        <div class="avatar" aria-hidden="true">WUD</div>
         <div class="title">
+          <div class="eyebrow">$WUD · native to Polkadot · <span class="live-dot"></span> live</div>
           <div class="name"><span id="title">WUD chat</span><span class="tag">only real ones</span></div>
           <div id="subtitle" class="sub">connecting…</div>
         </div>
         <a id="tg-link" class="tg-link" target="_blank" rel="noopener">Telegram ↗</a>
       </header>
+      <div class="ticker" aria-hidden="true"><div class="ticker-track">
+        <span>Only real ones <b>·</b></span><span>Signed on <b>Polkadot</b></span><span>Mirrored to <b>Telegram</b></span><span>Reading is <b>free</b></span><span>Posting needs the <b>Polkadot app</b></span><span>Native to <b>Polkadot</b></span><span>Building since <b>2024</b></span>
+        <span>Only real ones <b>·</b></span><span>Signed on <b>Polkadot</b></span><span>Mirrored to <b>Telegram</b></span><span>Reading is <b>free</b></span><span>Posting needs the <b>Polkadot app</b></span><span>Native to <b>Polkadot</b></span><span>Building since <b>2024</b></span>
+      </div></div>
       <main id="scroller" class="scroller">
         <div id="older" class="older" hidden><button id="older-btn">Load older messages</button></div>
         <div id="messages" class="messages" role="log" aria-live="polite"></div>
@@ -27,7 +32,7 @@
       <footer class="composer">
         <div id="signed-out" class="signed-out">
           <details id="guide" class="guide">
-            <summary>New here? How to join in 3 steps</summary>
+            <summary><span class="num">01</span> Join the club · 3 steps</summary>
             <ol>
               <li><span><b>Get the Polkadot app</b> on your phone and create an account. <a id="app-link" target="_blank" rel="noopener">Download</a></span></li>
               <li><span><b>Sign in to Polkadot</b> on this page: tap the thin bar at the very top, choose <b>Sign in</b>, and scan the QR code with the Polkadot app.</span></li>
@@ -39,7 +44,7 @@
           <div class="hint">Reading is open to everyone. Posting is for verified Polkadot app accounts only.</div>
         </div>
         <form id="form" class="form" hidden>
-          <textarea id="input" rows="1" maxlength="400" placeholder="Say it like you mean it" autocomplete="off"></textarea>
+          <textarea id="input" rows="1" maxlength="400" placeholder="Say it like a real one" autocomplete="off"></textarea>
           <span id="counter" class="counter"></span>
           <button id="send" type="submit" aria-label="Send">
             <svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>

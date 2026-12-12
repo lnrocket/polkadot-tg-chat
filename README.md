@@ -5,9 +5,8 @@
 **An open, Telegram-style group chat that lives on Polkadot.** Anyone can read it. To post, you sign in with the **Polkadot app**. Every message is also forwarded to a Telegram group, with a short line that invites Telegram readers to get the Polkadot app and join.
 
 <p align="center">
-  <img src="docs/preview-guest.png" width="260" alt="Guest view: read freely, sign in to post" />
-  <img src="docs/preview-dark.png" width="260" alt="Signed in, dark mode" />
-  <img src="docs/preview-light.png" width="260" alt="Signed in, light mode" />
+  <img src="docs/preview-guest.png" width="300" alt="Guest view: read freely, sign in to post" />
+  <img src="docs/preview-dark.png" width="300" alt="Signed in" />
 </p>
 
 ## Why
