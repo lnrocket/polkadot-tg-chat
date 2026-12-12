@@ -86,6 +86,12 @@ npm run dev              # http://localhost:5173 – demo mode in a normal brows
 4. The bridge prints its signer key. Put it in `app/.env` as `VITE_ARCHIVER_KEY` so the chat trusts its history pages.
 5. Deploy: install playground-cli, `pg login`, then in `app/`: `pg deploy --signer dev --domain polkadot-tg-chat --buildDir dist --playground -y` (test network). Then set `CHAT_URL=https://polkadot-tg-chat.paseo.li` in `bot/.env`.
 
+## Going to mainnet
+
+See [docs/mainnet-runbook.md](docs/mainnet-runbook.md): a tested owner/deployer setup (owner on a Ledger, small deployer account for uploads, revocable update rights) and how to store keys safely.
+
+**Devnet (live now):** [wud-chat-app.dev-dot.li](https://wud-chat-app.dev-dot.li)
+
 ## Spam limits
 
 * Statement Store itself: one allowance per user, ~1 KiB per user slot, so a user cannot flood the store.
