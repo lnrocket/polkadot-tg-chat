@@ -1,0 +1,25 @@
+{
+  "name": "@checkin/app",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node --experimental-strip-types --test test/*.test.ts",
+    "e2e": "vite build --mode e2e --outDir dist-e2e && node e2e/flow.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/onest": "^5.2.8",
+    "@fontsource-variable/unbounded": "^5.2.8",
+    "@parity/product-sdk-crypto": "0.1.1",
+    "@parity/product-sdk-host": "0.37.2"
+  },
+  "devDependencies": {
+    "@parity/truapi-host": "0.33.0",
+    "@playwright/test": "1.63.0",
+    "esbuild": "*",
+    "vite": "^7.1.0",
+    "ws": "^8.18.0"
+  }
+}
