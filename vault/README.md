@@ -1,5 +1,7 @@
 # Family vault
 
+**Try it:** [family-vault.dev-dot.li](https://family-vault.dev-dot.li) (PCF devnet, needs the devnet build of the Polkadot app). In Brave, turn Shields off for the site, or it says "Failed to load content".
+
 Passports, insurance, wills and house papers, locked on your device and shared with one person at a time.
 You sign in with the **Polkadot app**; there is no server and no password.
 

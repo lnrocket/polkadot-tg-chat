@@ -4,4 +4,4 @@ dist-e2e
 .env
 bot/state
 *.log
-app/dist.car
+dist.car
