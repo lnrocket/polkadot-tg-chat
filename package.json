@@ -2,14 +2,20 @@
   "name": "polkadot-tg-chat",
   "private": true,
   "type": "module",
-  "workspaces": ["shared", "app", "bot"],
+  "workspaces": [
+    "shared",
+    "app",
+    "bot",
+    "checkin"
+  ],
   "scripts": {
     "dev": "npm run dev -w app",
     "build": "npm run build -w app",
     "bot": "npm run start -w bot",
     "bot:dry": "npm run dry -w bot",
-    "test": "npm test -w shared",
-    "typecheck": "tsc -p shared && tsc -p app && tsc -p bot"
+    "test": "npm test -w shared && npm test -w checkin",
+    "typecheck": "tsc -p shared && tsc -p app && tsc -p bot && tsc -p checkin",
+    "checkin": "npm run dev -w checkin"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
