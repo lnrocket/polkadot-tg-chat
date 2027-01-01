@@ -1,9 +1,11 @@
 import "maplibre-gl/dist/maplibre-gl.css";
 import { AttributionControl, LngLatBounds, Map as MapView, Marker, ScaleControl, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from "maplibre-gl";
-import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
+import workerCode from "maplibre-gl/dist/maplibre-gl-worker.mjs?raw";
 import { metres, offset, type Place } from "./core/geo.ts";
 
-setWorkerUrl(new URL(workerUrl, location.href).href);
+// dot.li isolates the page but not the files it serves, so the browser refuses a worker started from a
+// file. One started from memory takes over the page's own rules. The URL stays valid for later workers.
+setWorkerUrl(URL.createObjectURL(new Blob([workerCode], { type: "text/javascript" })));
 
 export const STREETS_DOMAIN = "tiles.openfreemap.org";
 const STEPS = [100, 250, 500, 1_000, 2_500, 5_000, 10_000, 25_000, 50_000, 100_000, 250_000, 500_000, 1_000_000, 2_500_000];
@@ -58,6 +60,8 @@ export class PeopleMap {
       console.warn("Map", e.error);
       if (this.streets && !this.map.isStyleLoaded()) { this.showStreets(false); onStreetsFailed(); }
     });
+    // Comes only after the worker has answered.
+    this.map.on("sourcedata", (e) => { if (e.isSourceLoaded && e.sourceId === "rings") container.dataset.drawn = "yes"; });
     dark.addEventListener("change", () => this.restyle());
     new ResizeObserver(() => this.map.resize()).observe(container);
   }

@@ -19,7 +19,9 @@ const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/ja
 const server = createServer((req, res) => {
   const path = join(dist, normalize(new URL(req.url, "http://x").pathname).replace(/\/$/, "/index.html"));
   if (!path.startsWith(dist) || !existsSync(path)) return void res.writeHead(404).end();
-  res.writeHead(200, { "content-type": types[extname(path)] ?? "application/octet-stream" });
+  // dot.li isolates the page but serves its files without that header, which blocks workers started from a file.
+  const isolated = extname(path) === ".html" ? { "cross-origin-embedder-policy": "credentialless" } : {};
+  res.writeHead(200, { "content-type": types[extname(path)] ?? "application/octet-stream", ...isolated });
   createReadStream(path).pipe(res);
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
@@ -125,6 +127,10 @@ try {
     await app.getByText("You are sharing your location").waitFor();
     await app.getByText("370 m north-west · just now").waitFor();
     await shot("both");
+    // The rings are drawn by the map's worker, so they show that it runs.
+    await page.waitForTimeout(500);
+    assert.ok(!logs.some((l) => /ERR_BLOCKED|worker/i.test(l)), logs.join("\n"));
+    assert.equal(await app.locator(".canvas").getAttribute("data-drawn"), "yes");
     step("Bob shares roughly and sees how far away Alice is");
 
     await button("Stop sharing with Family").click();
