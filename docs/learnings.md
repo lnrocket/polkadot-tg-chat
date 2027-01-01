@@ -43,3 +43,4 @@ Notes from building and deploying WUD chat on the new Polkadot Products stack.
 * `npm run dev -- --host` dropped the flag through workspaces; the dev server host is pinned in `vite.config.ts` now.
 * QR codes must come from the official tools/hosts; hand-converted terminal QR art is unreliable.
 * The devnet docs pin `@parity/product-sdk@0.39.0`, but our 0.50.0 build ran fine on dev-dot.li.
+* dot.li isolates the app's page (`cross-origin-embedder-policy: credentialless`) but serves its files without that header, so a web worker started from a file is blocked. Start it from a blob instead, as in `whereabouts/src/map.ts`.
