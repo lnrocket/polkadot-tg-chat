@@ -50,7 +50,8 @@ button:disabled { cursor: default; }
 .map { position: relative; height: 44dvh; min-height: 260px; background: var(--soft); }
 .map.none { display: none; }
 .canvas { position: absolute !important; inset: 0; }
-.map-note { position: absolute; inset: auto 24px 50%; text-align: center; color: var(--ink-2); pointer-events: none; }
+.map-note { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max-content; max-width: calc(100% - 48px); padding: 8px 14px; border-radius: 12px; background: var(--card); text-align: center; color: var(--ink-2); pointer-events: none; }
+.map-note:empty { display: none; }
 .map-tools { position: absolute; top: 12px; right: 12px; display: grid; gap: 8px; }
 .round { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; background: var(--card); color: var(--ink); box-shadow: 0 1px 4px rgb(31 23 67 / .25); }
 .round.on { background: var(--deep); color: var(--on-deep); }
