@@ -70,6 +70,7 @@ Sources: [Statement Store intro](https://www.parity.io/blog/how-to-get-started-w
 
 * `shared/` – wire format, validation, spam guard, Telegram formatting (+ unit tests)
 * `app/` – the chat Product (Vite + TypeScript, no framework), styled after the $WUD universe (Archivo / Inter Tight / Karantina via @fontsource, red-on-black, scanlines). `?demo` or any plain browser uses a local demo backend.
+* `whereabouts/` – **Whereabouts**, a separate app: share your live location with family and friends, encrypted ([whereabouts/README.md](whereabouts/README.md))
 * `bot/` – Telegram bridge + Bulletin archiver (Node 22, Product SDK terminal adapter)
 
 ## Run it
